@@ -1,0 +1,30 @@
+header{
+    nav{
+        display:grid;
+        grid-template-columns: 1fr 3fr 1fr;
+        align-items: center;
+        &.contenedor
+        {
+            width: 90%;
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+        //estilos de listas 
+        .navegacion{
+            display: flex;
+            justify-content: space-evenly;
+        }
+        .accesos{
+            display:flex;
+            justify-content: space-between;
+        }
+        ul{
+            list-style-type: none;
+            a{
+                text-decoration: none;
+                color: #000000;
+
+            }
+        }
+    }
+}

@@ -1,0 +1,402 @@
+@import 'mixin';
+@import 'variables';//usar @use porque optimiza //usa el archivo, no trae todo
+@import 'header'; //trae el módulo completo
+
+
+//Estilos generales 
+*{
+    padding: 0;
+    margin:0;
+    box-sizing: border-box;
+}
+body{
+    font-family: $fuente-principal;
+}
+.contenedor{
+    width: 90%;  
+    margin: 0 auto;  
+}
+.linea{
+    width: 100%;
+    height: 1px;
+    background-color: $color-linea-footer;
+    margin-bottom: 40px;
+}
+
+.columna-2{
+    @include columnas(2);
+    
+}
+.columna-3{
+    @include columnas(3);
+    
+}
+
+.columna-4{
+    @include columnas(4);
+    
+}
+
+
+
+.galeria-productos{
+    margin-bottom: 40px;
+    margin-top: 60px;
+    .producto{
+        position: relative;
+        background-color: $color-card;
+        margin: 0;
+        width: 100%;
+        .contenedor-imagen{
+            position: relative;
+            
+            img{
+                width: 100%;
+                display: block;
+            }
+            .info{
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background-color: black;
+                border-radius: 50%;
+                display: flex;
+                width: 50px;
+                height: 50px;
+                color: $color-texto-secundario;
+                align-items: center;
+                justify-content: center;
+                font-size: $font-size-16;
+                font-weight: $font-weight-500;
+                &.sandia{
+                    background-color: $color-circulos-descuentos;
+                }
+                &.calipso{
+                    background-color: $color-circulos-new;
+                }
+
+            }
+        }
+        figcaption{
+            display: block;
+            padding: 30px;
+            h3{
+                margin-top: 0;
+            }
+            .precio{
+                font-weight: $font-weight-700;
+                span{
+                    font-weight: $font-weight-400;
+                    text-decoration: line-through;
+                    color: $colortexto-card-tachado;
+                }
+            }
+
+        }
+        .overlay{
+            position: absolute;
+            background-color: $color-overlay;
+            top:0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: 0.4s ease-in-out all;
+            opacity: 0;
+            &:hover{
+                opacity: 1;
+            }
+            .add-to-cart{
+                background-color: $color-principal;
+                width: fit-content;
+                display: flex;
+                justify-content: center;
+                text-decoration: none;
+                color: $color-terciario;
+                padding: 15px 20px;
+                font-weight: $font-weight-600;
+            }
+            ul{
+                list-style-type: none;
+                width: fit-content;
+                display:flex;
+                gap: 20px;
+                margin-top: 20px;
+
+
+
+                li{
+                    a{
+                        text-decoration: none;
+                        color: $color-principal;
+                        font-weight: $font-weight-600;
+                        font-size: $font-size-16;
+                        display: flex;
+                        align-items: center;
+                        img{
+                            margin-right: 10px;
+                        }
+                    }
+                }
+            }
+
+        }
+        
+        
+    }
+
+
+}
+
+
+/*Estilos para Home*/
+#home{
+    background-image: url(../img/image-home.jpg);
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    article{
+        position: relative;
+        min-height: 80vh;
+        .caja-flotante{
+            background-color: $color-secundario;
+            position: absolute;
+            right: 0px;
+            max-width: 650px;
+            width: 100%;
+            bottom:0;
+            min-height: 400px;
+            padding: 20px;
+            padding-bottom: 0;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            transform: translateX(-10%);
+        
+
+        }
+
+    }
+}
+//Estilos tienda
+
+#home-shop{
+background-image: url(../img/imagen-home-shop.jpg);
+background-position: bottom;
+background-repeat: no-repeat;
+background-size: cover;
+height:50vh;
+
+
+   
+    .caja-shop {
+        display: grid;        
+        place-items: center;
+        padding-top:80px;        
+        font-size: $font-size-48;
+        font-weight: $font-weight-300;
+        color: $color-texto-principal;
+    }
+        h1{
+        font-weight: $font-weight-400;
+
+        }
+    .caja-subtitulo{
+        display: flex;        
+        place-items: center;
+        font-size: $font-size-16;
+        font-weight: $font-weight-300;
+        color: $color-texto-principal;
+    
+    }
+
+    
+        
+}
+
+
+//Filtro tienda
+.navegacion-tienda{
+    display: flex;
+    justify-content: space-evenly;    
+    
+
+}
+.contenedor-filtro{
+    background-color: $color-secundario;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    ul{
+        display: flex;
+        justify-content: space-between;
+
+        li{
+            text-decoration: none;
+            list-style-type: none;
+           
+        }
+    }
+}
+
+
+
+.franja-beige{
+    height: 30vh;
+    background-color: $color-nav-tienda;
+    padding-top: 50px;
+    .contenedor-franja{
+        display: flex;
+        justify-content: space-between;
+    }    
+    .beneficios{
+        h4{
+            font-weight: $font-weight-600;
+            font-size: $font-size-25;           
+        }
+        p{
+            font-weight: $font-weight-500;
+            font-size: $font-size-20;
+            color: $colortexto-card-principal;
+        }
+    }
+
+}
+
+
+.caja-single-product{
+    background-color: $color-secundario;
+    color: $color-texto-principal;
+    padding-top:20px;
+    padding-bottom:20px;
+}
+    .caja-beige{
+    display:flex;
+    justify-content:left;
+    gap: 50px;    
+    font-size: $font-size-16;
+    font-weight: $font-weight-400;
+    a{
+        text-decoration: none;
+    }
+    &:hover a{
+        color: $colortexto-card-secundario;
+    }
+}
+
+.caja-sofa-seccional{
+    display: flex;
+    justify-content:space-evenly;
+    
+}
+
+#browse{
+    padding: 30px 0;
+    margin-top: 30px;   
+    
+    
+    h2, p, h3{
+        text-align: center;
+        margin-bottom: 40px;
+
+    }
+    .galeria{
+        img{
+            border-radius:10px;
+           
+        }
+    
+    }
+}
+
+#products{
+    padding: 40px 0;
+    h2{
+        text-align: center;
+        margin-bottom: 20px;
+
+    }
+
+}
+#inspiracion{
+    padding: 40px 0;
+    background-color: $color-fondo-secciones;
+   
+    .contenedor-especial{
+        width: 95%;
+        margin-left: auto;
+        margin-right: 0;
+        &.col-40-60{
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            grid-gap: 30px;
+            align-items: center;
+        img{
+            width: 100%;
+            display:block;
+        }
+        .contenedor-imagen{
+            position: relative;
+            .caja-flotante{
+                position: absolute;
+                width: 100%;
+
+        }
+        
+        }
+        }
+    }
+    
+    
+}
+#related-products{
+    
+    h2{
+        font-weight: $font-weight-500;
+        font-size: $font-size-36;
+        color:$color-texto-principal;
+        display: flex;
+        justify-content: center;
+        align-items: center
+    }
+}
+
+#cart{
+
+
+.titulos-cart{
+    background-color: $color-secundario;
+    display: flex;
+    justify-content: space-evenly;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.sub-cart{
+    
+    display: flex;
+    justify-content: space-evenly;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.cart-totals{
+    background-color: $color-secundario;
+    display: flex;
+    justify-content: space-evenly;    
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+}
+@import 'botones';
+@import 'footer';
+
+
+

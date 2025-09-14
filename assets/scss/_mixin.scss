@@ -1,0 +1,15 @@
+//mixin para columnas
+@mixin columnas($numerocolumnas:1){
+display: grid;
+grid-template-columns: repeat($numerocolumnas, 1fr);
+grid-gap: 30px;
+
+}
+//Mixin con columnas de diferente ancho
+@mixin columnas_especiales($columnas: 1fr){
+    display: grid;
+    grid-template-columns: $columnas;
+    grid-gap: 30px;
+    
+
+}
